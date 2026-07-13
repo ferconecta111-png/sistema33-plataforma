@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "modulo": 0,
+    "titulo": "Bienvenida — Por Qué Esto Cambia Todo",
+    "descripcion": "El punto de partida. Por qué el modelo tradicional ya no funciona y qué es exactamente lo que vas a construir.",
+    "duracion": "próximamente",
+    "youtube_id": "",
+    "disponible": false
+  },
+  {
+    "id": 2,
+    "modulo": 1,
+    "titulo": "Módulo 1 — Arquitectura del Embudo",
+    "descripcion": "Cómo estructurar tu negocio digital desde cero. Fugas, stack de herramientas, dashboard con IA y calendario de contenido.",
+    "duracion": "próximamente",
+    "youtube_id": "",
+    "disponible": false
+  },
+  {
+    "id": 3,
+    "modulo": 2,
+    "titulo": "Módulo 2 — Contenido que Convierte",
+    "descripcion": "Estrategia, guiones, grabación y edición. CapCut, Opus Clip, Gemini, Higgsfield y cómo publicar con sistema.",
+    "duracion": "próximamente",
+    "youtube_id": "",
+    "disponible": false
+  },
+  {
+    "id": 4,
+    "modulo": 3,
+    "titulo": "Módulo 3 — Automatización Sin Código",
+    "descripcion": "ManyChat + Claude como nadie te lo ha enseñado. Automatiza tu negocio para que trabaje solo.",
+    "duracion": "próximamente",
+    "youtube_id": "",
+    "disponible": false
+  },
+  {
+    "id": 5,
+    "modulo": 4,
+    "titulo": "Módulo 4 — Pauta que Genera Dinero",
+    "descripcion": "Meta Ads con IA, Pixel, eventos, CRM y gestión de WhatsApp. Todo lo que necesitas para escalar.",
+    "duracion": "próximamente",
+    "youtube_id": "",
+    "disponible": false
+  }
+]

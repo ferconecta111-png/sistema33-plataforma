@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SISTEMA 33 — Academia</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    color: #fff;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    background: #0f0f0f;
+    border-bottom: 1px solid #1a1a1a;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-logo { font-size: 18px; font-weight: 900; letter-spacing: 3px; color: #D4A500; }
+  .nav-logo span { color: #555; font-size: 12px; font-weight: 400; display: block; letter-spacing: 1px; margin-top: 2px; }
+
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .user-name { color: #888; font-size: 14px; }
+
+  .btn-logout {
+    background: transparent;
+    border: 1px solid #333;
+    color: #888;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+  .btn-logout:hover { border-color: #D4A500; color: #D4A500; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #111 0%, #0f0f00 100%);
+    border-bottom: 1px solid #1a1a1a;
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(212, 165, 0, 0.1);
+    border: 1px solid rgba(212, 165, 0, 0.3);
+    color: #D4A500;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(24px, 5vw, 40px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 span { color: #D4A500; }
+
+  .hero p {
+    color: #888;
+    font-size: 16px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .progress-bar {
+    max-width: 400px;
+    margin: 28px auto 0;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 8px;
+  }
+
+  .progress-track {
+    background: #1a1a1a;
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    background: #D4A500;
+    height: 100%;
+    border-radius: 4px;
+    width: 0%;
+    transition: width 1s ease;
+  }
+
+  /* CONTENT */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px;
+  }
+
+  .section-title {
+    font-size: 13px;
+    color: #555;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  /* MÓDULOS */
+  .modulo {
+    background: #111;
+    border: 1px solid #1e1e1e;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .modulo:hover { border-color: #2a2a2a; }
+  .modulo.activo { border-color: rgba(212, 165, 0, 0.3); }
+  .modulo.activo:hover { border-color: rgba(212, 165, 0, 0.5); }
+
+  .modulo-header {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+  }
+
+  .modulo-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #555;
+    flex-shrink: 0;
+  }
+
+  .modulo.activo .modulo-num {
+    background: rgba(212, 165, 0, 0.15);
+    color: #D4A500;
+  }
+
+  .modulo-info { flex: 1; min-width: 0; }
+
+  .modulo-titulo {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .modulo-desc {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  .modulo-badge {
+    flex-shrink: 0;
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-pronto {
+    background: #1a1a1a;
+    color: #555;
+    border: 1px solid #222;
+  }
+
+  .badge-disponible {
+    background: rgba(212, 165, 0, 0.15);
+    color: #D4A500;
+    border: 1px solid rgba(212, 165, 0, 0.3);
+  }
+
+  .badge-visto {
+    background: rgba(40, 167, 69, 0.1);
+    color: #28a745;
+    border: 1px solid rgba(40, 167, 69, 0.3);
+  }
+
+  /* VIDEO PLAYER */
+  .video-container {
+    display: none;
+    padding: 0 24px 24px;
+  }
+
+  .video-container.open { display: block; }
+
+  .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0a0a0a;
+  }
+
+  .video-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  .video-placeholder {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #0f0f0f;
+    border: 1px solid #1a1a1a;
+    border-radius: 10px;
+    gap: 16px;
+  }
+
+  .placeholder-icon { font-size: 48px; opacity: 0.3; }
+
+  .placeholder-text {
+    color: #555;
+    font-size: 14px;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  /* DURACION */
+  .modulo-dur {
+    font-size: 11px;
+    color: #444;
+    margin-top: 6px;
+  }
+
+  .chevron {
+    color: #444;
+    font-size: 18px;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .modulo.open .chevron { transform: rotate(180deg); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid #111;
+    color: #333;
+    font-size: 13px;
+  }
+
+  @media (max-width: 600px) {
+    .modulo-desc { display: none; }
+    .modulo-header { padding: 18px; gap: 14px; }
+    .hero { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    SISTEMA 33
+    <span>Academia</span>
+  </div>
+  <div class="nav-right">
+    <span class="user-name" id="userName"></span>
+    <button class="btn-logout" onclick="logout()">Salir</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">Tu programa de transformación</div>
+  <h1>Construye tu negocio<br><span>Sin Jefe. Sin Permiso.</span></h1>
+  <p>5 módulos para pasar de depender de un empleo a vivir del internet usando IA.</p>
+  <div class="progress-bar">
+    <div class="progress-label">
+      <span>Tu progreso</span>
+      <span id="progressText">0 de 5 módulos</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="section-title">Contenido del programa</div>
+  <div id="modulosList"></div>
+</div>
+
+<div class="footer">
+  SISTEMA 33 &mdash; Fernanda Conde &copy; 2026
+</div>
+
+<script>
+  let currentOpen = null;
+
+  async function init() {
+    // Verificar sesión
+    const meRes = await fetch('/api/me');
+    if (!meRes.ok) { window.location.href = '/'; return; }
+    const me = await meRes.json();
+    document.getElementById('userName').textContent = me.name.split(' ')[0];
+
+    // Cargar videos
+    const vRes = await fetch('/api/videos');
+    const videos = await vRes.json();
+    renderModulos(videos);
+  }
+
+  function renderModulos(videos) {
+    const container = document.getElementById('modulosList');
+    const disponibles = videos.filter(v => v.disponible).length;
+
+    document.getElementById('progressText').textContent = `${disponibles} de ${videos.length} módulos`;
+    document.getElementById('progressFill').style.width = `${(disponibles / videos.length) * 100}%`;
+
+    container.innerHTML = videos.map((v, i) => `
+      <div class="modulo ${v.disponible ? 'activo' : ''}" id="mod-${v.id}">
+        <div class="modulo-header" onclick="toggleVideo(${v.id}, '${v.youtube_id}', ${v.disponible})">
+          <div class="modulo-num">${v.modulo === 0 ? 'INTRO' : `M${v.modulo}`}</div>
+          <div class="modulo-info">
+            <div class="modulo-titulo">${v.titulo}</div>
+            <div class="modulo-desc">${v.descripcion}</div>
+            ${v.disponible ? `<div class="modulo-dur">Duración: ${v.duracion}</div>` : ''}
+          </div>
+          <span class="modulo-badge ${v.disponible ? 'badge-disponible' : 'badge-pronto'}">
+            ${v.disponible ? 'Ver ahora' : 'Pronto'}
+          </span>
+          ${v.disponible ? '<span class="chevron">⌄</span>' : ''}
+        </div>
+        ${v.disponible ? `
+        <div class="video-container" id="vc-${v.id}">
+          <div class="video-wrapper">
+            ${v.youtube_id
+              ? `<iframe src="https://www.youtube.com/embed/${v.youtube_id}?rel=0&modestbranding=1" allowfullscreen></iframe>`
+              : `<div class="video-placeholder">
+                  <div class="placeholder-icon">▶</div>
+                  <div class="placeholder-text">Video disponible próximamente.<br>Te avisaremos cuando esté listo.</div>
+                </div>`
+            }
+          </div>
+        </div>` : ''}
+      </div>
+    `).join('');
+  }
+
+  function toggleVideo(id, youtubeId, disponible) {
+    if (!disponible) return;
+
+    const vc = document.getElementById(`vc-${id}`);
+    const mod = document.getElementById(`mod-${id}`);
+    const isOpen = vc.classList.contains('open');
+
+    if (currentOpen && currentOpen !== id) {
+      document.getElementById(`vc-${currentOpen}`).classList.remove('open');
+      document.getElementById(`mod-${currentOpen}`).classList.remove('open');
+    }
+
+    vc.classList.toggle('open', !isOpen);
+    mod.classList.toggle('open', !isOpen);
+    currentOpen = isOpen ? null : id;
+  }
+
+  async function logout() {
+    await fetch('/api/logout', { method: 'POST' });
+    window.location.href = '/';
+  }
+
+  init();
+</script>
+
+</body>
+</html>

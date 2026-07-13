@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SISTEMA 33 — Admin</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0a0a; color: #fff; font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+
+  nav {
+    background: #0f0f0f; border-bottom: 1px solid #1a1a1a;
+    padding: 16px 24px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-size: 16px; font-weight: 900; letter-spacing: 3px; color: #D4A500; }
+  .nav-badge { background: rgba(212,165,0,0.15); color: #D4A500; font-size: 11px; padding: 4px 10px; border-radius: 4px; margin-left: 12px; }
+  .btn-back { background: transparent; border: 1px solid #333; color: #888; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  .btn-back:hover { border-color: #D4A500; color: #D4A500; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 40px; }
+
+  .card {
+    background: #111; border: 1px solid #1e1e1e; border-radius: 12px; padding: 28px;
+  }
+
+  h2 { font-size: 16px; font-weight: 700; margin-bottom: 20px; color: #fff; }
+  h2 span { color: #D4A500; }
+
+  label { display: block; font-size: 11px; color: #888; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  input {
+    width: 100%; background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px;
+    padding: 11px 14px; color: #fff; font-size: 14px; outline: none; margin-bottom: 14px;
+  }
+  input:focus { border-color: #D4A500; }
+
+  .btn {
+    background: #D4A500; color: #000; border: none; border-radius: 8px;
+    padding: 12px 20px; font-size: 14px; font-weight: 700; cursor: pointer; width: 100%;
+  }
+  .btn:hover { background: #e8b800; }
+  .btn-danger { background: transparent; border: 1px solid #333; color: #888; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+  .btn-danger:hover { border-color: #dc3545; color: #dc3545; }
+  .btn-sm { background: rgba(212,165,0,0.15); border: 1px solid rgba(212,165,0,0.3); color: #D4A500; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+  .btn-sm:hover { background: rgba(212,165,0,0.25); }
+
+  .alert { padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-top: 12px; display: none; }
+  .alert-ok { background: rgba(40,167,69,0.1); border: 1px solid rgba(40,167,69,0.3); color: #28a745; }
+  .alert-err { background: rgba(220,53,69,0.1); border: 1px solid rgba(220,53,69,0.3); color: #ff6b6b; }
+
+  /* TABLA */
+  .tabla-card { background: #111; border: 1px solid #1e1e1e; border-radius: 12px; padding: 28px; margin-bottom: 24px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 11px; color: #555; letter-spacing: 1px; text-transform: uppercase; padding: 0 0 14px; border-bottom: 1px solid #1a1a1a; }
+  td { padding: 14px 0; border-bottom: 1px solid #111; font-size: 14px; color: #ccc; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+
+  .role-badge { font-size: 11px; padding: 3px 8px; border-radius: 4px; }
+  .role-admin { background: rgba(212,165,0,0.15); color: #D4A500; }
+  .role-student { background: #1a1a1a; color: #666; }
+
+  .video-row { display: flex; align-items: center; gap: 10px; }
+  .video-input { flex: 1; background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 6px; padding: 7px 10px; color: #fff; font-size: 13px; }
+  .video-input:focus { outline: none; border-color: #D4A500; }
+
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .dot-on { background: #28a745; }
+  .dot-off { background: #333; }
+
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div style="display:flex;align-items:center;">
+    <span class="nav-logo">SISTEMA 33</span>
+    <span class="nav-badge">ADMIN</span>
+  </div>
+  <button class="btn-back" onclick="window.location.href='/academia'">← Ver academia</button>
+</nav>
+
+<div class="container">
+
+  <!-- VIDEOS -->
+  <div class="tabla-card">
+    <h2>Videos del programa</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Módulo</th>
+          <th>YouTube ID</th>
+          <th>Estado</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="videosTable"></tbody>
+    </table>
+    <div style="margin-top:14px; font-size:12px; color:#444;">
+      Pega el ID de YouTube (ej: <code style="color:#D4A500">dQw4w9WgXcQ</code>) — es la parte después de youtube.com/watch?v=
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- AGREGAR USUARIO -->
+    <div class="card">
+      <h2>Agregar <span>alumno</span></h2>
+      <form id="addUserForm">
+        <label>Nombre completo</label>
+        <input type="text" id="newName" placeholder="María García" required>
+        <label>Correo electrónico</label>
+        <input type="email" id="newEmail" placeholder="maria@gmail.com" required>
+        <label>Contraseña temporal</label>
+        <input type="text" id="newPass" placeholder="Ej: sistema33_2026" required>
+        <button class="btn" type="submit">Crear acceso</button>
+        <div class="alert alert-ok" id="addOk"></div>
+        <div class="alert alert-err" id="addErr"></div>
+      </form>
+    </div>
+
+    <!-- STATS -->
+    <div class="card">
+      <h2>Resumen</h2>
+      <div id="stats" style="color:#666; font-size:14px; line-height:2;">Cargando...</div>
+    </div>
+  </div>
+
+  <!-- LISTA USUARIOS -->
+  <div class="tabla-card">
+    <h2>Alumnos con acceso</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Rol</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="usersTable"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+  async function init() {
+    const me = await fetch('/api/me').then(r => r.json());
+    if (me.role !== 'admin') { window.location.href = '/academia'; return; }
+    loadUsers();
+    loadVideos();
+  }
+
+  async function loadUsers() {
+    const users = await fetch('/api/admin/usuarios').then(r => r.json());
+    const tbody = document.getElementById('usersTable');
+    tbody.innerHTML = users.map(u => `
+      <tr>
+        <td>${u.name}</td>
+        <td style="color:#888">${u.email}</td>
+        <td><span class="role-badge ${u.role === 'admin' ? 'role-admin' : 'role-student'}">${u.role}</span></td>
+        <td>
+          ${u.role !== 'admin' ? `<button class="btn-danger" onclick="deleteUser(${u.id}, '${u.name}')">Eliminar</button>` : ''}
+        </td>
+      </tr>
+    `).join('');
+
+    document.getElementById('stats').innerHTML = `
+      Total alumnos: <strong style="color:#fff">${users.filter(u=>u.role==='student').length}</strong><br>
+      Admins: <strong style="color:#D4A500">${users.filter(u=>u.role==='admin').length}</strong>
+    `;
+  }
+
+  async function loadVideos() {
+    const videos = await fetch('/api/videos').then(r => r.json());
+    const tbody = document.getElementById('videosTable');
+    tbody.innerHTML = videos.map(v => `
+      <tr>
+        <td style="font-size:12px; color:#888; white-space:nowrap;">${v.modulo === 0 ? 'INTRO' : `M${v.modulo}`} — ${v.titulo.substring(0, 30)}...</td>
+        <td>
+          <div class="video-row">
+            <input class="video-input" type="text" id="yt-${v.id}" value="${v.youtube_id}" placeholder="ID de YouTube">
+          </div>
+        </td>
+        <td>
+          <span class="status-dot ${v.disponible ? 'dot-on' : 'dot-off'}"></span>
+          ${v.disponible ? 'Activo' : 'Pronto'}
+        </td>
+        <td>
+          <button class="btn-sm" onclick="saveVideo(${v.id})">Guardar</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function saveVideo(id) {
+    const youtubeId = document.getElementById(`yt-${id}`).value.trim();
+    const disponible = youtubeId.length > 0;
+    await fetch(`/api/admin/videos/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ youtube_id: youtubeId, disponible })
+    });
+    loadVideos();
+    alert('Video actualizado');
+  }
+
+  document.getElementById('addUserForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const okEl = document.getElementById('addOk');
+    const errEl = document.getElementById('addErr');
+    okEl.style.display = 'none';
+    errEl.style.display = 'none';
+
+    const res = await fetch('/api/admin/usuarios', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: document.getElementById('newName').value,
+        email: document.getElementById('newEmail').value,
+        password: document.getElementById('newPass').value
+      })
+    });
+    const data = await res.json();
+    if (res.ok) {
+      okEl.textContent = data.message;
+      okEl.style.display = 'block';
+      e.target.reset();
+      loadUsers();
+    } else {
+      errEl.textContent = data.error;
+      errEl.style.display = 'block';
+    }
+  });
+
+  async function deleteUser(id, name) {
+    if (!confirm(`¿Eliminar acceso de ${name}?`)) return;
+    await fetch(`/api/admin/usuarios/${id}`, { method: 'DELETE' });
+    loadUsers();
+  }
+
+  init();
+</script>
+
+</body>
+</html>
